@@ -19,8 +19,8 @@ public class DemoCon {
      * @return 表示するテンプレート名
      */
     @GetMapping("/hello")
-    public String getMethodName(@RequestParam(value = "param", defaultValue = "World") String param, Model model) {
-        model.addAttribute("message", String.format("Hello %s! ", param));
+    public String showHelloPage(@RequestParam(value = "param", defaultValue = "World") String param, Model model) {
+        model.addAttribute("message", String.format("Hello %s!", param));
         return "hello";
     }
 }

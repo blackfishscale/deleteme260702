@@ -28,7 +28,7 @@ class DemoConTest {
     void hello_パラメータ指定あり() throws Exception {
         mockMvc.perform(get("/hello").param("param", "Taro"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Hello Taro! ")))
+                .andExpect(content().string(containsString("Hello Taro!")))
                 .andExpect(content().string(containsString("<header>")))
                 .andExpect(content().string(containsString("<footer>")))
                 .andExpect(content().string(containsString("ページを再読み込み")));
@@ -41,7 +41,7 @@ class DemoConTest {
     void hello_パラメータ省略時は既定値() throws Exception {
         mockMvc.perform(get("/hello"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Hello World! ")))
+                .andExpect(content().string(containsString("Hello World!")))
                 .andExpect(content().string(containsString("background-color: navy")))
                 .andExpect(content().string(containsString("color: white")));
     }
