@@ -1,17 +1,14 @@
 package com.example.demo;
 
-//import org.springframework.stereotype.Controller;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.ui.Model;
 
 /**
- * REST API を提供するコントローラークラス。
- * {@code @RestController} を付与しているため、各メソッドの戻り値が
- * そのまま HTTP レスポンスボディとして返されます。
+ * UI を提供するコントローラークラス。
  */
-@RestController
-//@Controller
+@Controller
 public class DemoCon {
 
     /**
@@ -19,11 +16,11 @@ public class DemoCon {
      *
      * @param param あいさつの対象となる名前。リクエストパラメータ {@code param} で指定する。
      *              省略時は既定値 {@code "World"} を使用する。
-     * @return "Hello <param>! " 形式の文字列
+     * @return 表示するテンプレート名
      */
     @GetMapping("/hello")
-    public String getMethodName(@RequestParam(value="param", defaultValue = "World") String param) {
-        // 受け取ったパラメータを埋め込んだあいさつ文を生成して返す
-        return String.format("Hello %s! ", param);
+    public String helloPage(@RequestParam(value = "param", defaultValue = "World") String param, Model model) {
+        model.addAttribute("message", String.format("Hello %s!", param));
+        return "hello";
     }
 }
