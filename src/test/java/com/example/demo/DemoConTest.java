@@ -29,8 +29,8 @@ class DemoConTest {
         mockMvc.perform(get("/hello").param("param", "Taro"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Hello Taro!")))
-                .andExpect(content().string(containsString("<header>")))
-                .andExpect(content().string(containsString("<footer>")))
+                .andExpect(content().string(containsString("Welcome")))
+                .andExpect(content().string(containsString("Demo Footer")))
                 .andExpect(content().string(containsString("ページを再読み込み")));
     }
 
